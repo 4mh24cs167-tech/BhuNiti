@@ -4,10 +4,10 @@ SQLAlchemy
 psycopg2-binary
 pgvector
 GeoAlchemy2
-sentence-transformers
-scikit-learn
+
 python-jose[cryptography]
 passlib[bcrypt]
 bcrypt==3.2.2
 python-multipart
 pydantic[email]
+requests

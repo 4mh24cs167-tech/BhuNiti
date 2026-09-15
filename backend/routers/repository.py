@@ -1,20 +1,32 @@
 from fastapi import APIRouter, Depends, Query, File, UploadFile, Form
 from sqlalchemy.orm import Session
 from typing import List, Optional
-from sentence_transformers import SentenceTransformer
+import requests
 
 import models, schemas, dependencies
 from database import get_db
 
 router = APIRouter(prefix="/api/repository", tags=["repository"])
 
-# Load model lazily
-model = None
-def get_model():
-    global model
-    if model is None:
-        model = SentenceTransformer('all-MiniLM-L6-v2')
-    return model
+def get_embedding_from_api(text: str) -> List[float]:
+    # Fallback/Dummy embedding for free-tier constraints if API fails
+    dummy_embedding = [0.0] * 384
+    try:
+        response = requests.post(
+            "https://api-inference.huggingface.co/pipeline/feature-extraction/sentence-transformers/all-MiniLM-L6-v2",
+            json={"inputs": text},
+            timeout=5
+        )
+        if response.status_code == 200:
+            result = response.json()
+            if isinstance(result, list) and len(result) > 0:
+                # API might return a nested list
+                if isinstance(result[0], list):
+                    return result[0]
+                return result
+    except Exception:
+        pass
+    return dummy_embedding
 
 @router.post("/upload", response_model=schemas.RepositoryItemResponse)
 async def upload_document(
@@ -37,8 +49,7 @@ async def upload_document(
             
     embedding = None
     if description:
-        embedder = get_model()
-        embedding = embedder.encode(description).tolist()
+        embedding = get_embedding_from_api(description)
 
     parsed_tags = tags.split(",") if tags else []
 
@@ -64,8 +75,7 @@ def search_repository(
     db: Session = Depends(get_db),
     _: None = Depends(dependencies.audit_logger)
 ):
-    embedder = get_model()
-    query_embedding = embedder.encode(q).tolist()
+    query_embedding = get_embedding_from_api(q)
     
     # Vector cosine similarity search
     items = db.query(models.RepositoryItem)\

@@ -1,8 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from typing import List
-from sklearn.linear_model import LinearRegression
-import numpy as np
+
 
 import models, schemas, dependencies
 from database import get_db
@@ -37,19 +36,27 @@ def run_simulation(
             confidence_note="Not enough historical data to generate an illustrative estimate."
         )
         
-    X_arr = np.array(X).reshape(-1, 1)
-    y_arr = np.array(y)
-    
-    model = LinearRegression()
-    model.fit(X_arr, y_arr)
-    
+    n = len(X)
+    sum_x = sum(X)
+    sum_y = sum(y)
+    sum_xy = sum(x*y for x, y in zip(X, y))
+    sum_xx = sum(x*x for x in X)
+
+    # slope (m) and intercept (c)
+    denominator = (n * sum_xx - sum_x**2)
+    if denominator == 0:
+        m = 0
+    else:
+        m = (n * sum_xy - sum_x * sum_y) / denominator
+    c = (sum_y - m * sum_x) / n
+
     # Calculate baseline
-    baseline_x = np.mean(X)
-    baseline_y = model.predict([[baseline_x]])[0]
+    baseline_x = sum_x / n
+    baseline_y = m * baseline_x + c
     
     # Apply change
     new_x = baseline_x * (1 + sim_req.input_change_pct / 100.0)
-    new_y = model.predict([[new_x]])[0]
+    new_y = m * new_x + c
     
     if baseline_y == 0:
         pct_change = 0
