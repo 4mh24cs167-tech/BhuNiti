@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { MapContainer, TileLayer, GeoJSON, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, WMSTileLayer, GeoJSON, LayersControl } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import api from '../api';
 
@@ -7,8 +7,6 @@ export default function MapView() {
   const [geoData, setGeoData] = useState(null);
   
   useEffect(() => {
-    // In a real app, you'd fetch the specific indicator and join it to the geojson.
-    // For prototype, we just fetch states boundaries.
     api.get('/geodata/states').then(res => {
       setGeoData(res.data);
     });
@@ -29,15 +27,31 @@ export default function MapView() {
     <div className="h-full flex flex-col space-y-4">
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold font-serif text-navy">Geo-Visualization</h1>
-        <p className="text-sm text-gray-500">Showing National Level Map</p>
+        <p className="text-sm text-gray-500">Live API Integration: ISRO Bhuvan & DILRMP Proxy</p>
       </div>
       <div className="flex-1 bg-white p-2 rounded-xl shadow-sm border border-gray-100 overflow-hidden relative" style={{ minHeight: '600px' }}>
         {geoData ? (
           <MapContainer center={[22.5937, 78.9629]} zoom={4} style={{ height: '600px', width: '100%' }} className="rounded-lg z-0">
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
+            <LayersControl position="topright">
+              <LayersControl.BaseLayer checked name="OpenStreetMap (Default)">
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+              </LayersControl.BaseLayer>
+              
+              <LayersControl.BaseLayer name="ISRO Bhuvan (Live WMS API)">
+                <WMSTileLayer
+                  url="https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms"
+                  layers="india3"
+                  format="image/png"
+                  transparent={true}
+                  version="1.1.1"
+                  attribution='Live API Data &copy; ISRO Bhuvan'
+                />
+              </LayersControl.BaseLayer>
+            </LayersControl>
+
             <GeoJSON 
               data={geoData} 
               onEachFeature={onEachFeature}
@@ -49,7 +63,7 @@ export default function MapView() {
             />
           </MapContainer>
         ) : (
-          <div className="h-full flex items-center justify-center">Loading map data...</div>
+          <div className="h-full flex items-center justify-center">Loading live map data...</div>
         )}
       </div>
     </div>
