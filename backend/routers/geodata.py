@@ -19,7 +19,7 @@ def get_states_geojson(db: Session = Depends(get_db), _: None = Depends(dependen
           SELECT jsonb_build_object(
             'type',       'Feature',
             'id',         state_id,
-            'geometry',   ST_AsGeoJSON(geometry)::jsonb,
+            'geometry',   ST_AsGeoJSON(ST_Simplify(geometry, 0.01))::jsonb,
             'properties', jsonb_build_object('name', name)
           ) AS feature
           FROM states
@@ -39,7 +39,7 @@ def get_districts_geojson(state_id: int, db: Session = Depends(get_db), _: None 
           SELECT jsonb_build_object(
             'type',       'Feature',
             'id',         district_id,
-            'geometry',   ST_AsGeoJSON(geometry)::jsonb,
+            'geometry',   ST_AsGeoJSON(ST_Simplify(geometry, 0.01))::jsonb,
             'properties', jsonb_build_object('name', name)
           ) AS feature
           FROM districts

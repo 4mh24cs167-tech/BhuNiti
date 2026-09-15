@@ -33,7 +33,7 @@ export default function MapView() {
       </div>
       <div className="flex-1 bg-white p-2 rounded-xl shadow-sm border border-gray-100 overflow-hidden relative" style={{ minHeight: '600px' }}>
         {geoData ? (
-          <MapContainer center={[22.5937, 78.9629]} zoom={4} className="h-full w-full rounded-lg z-0">
+          <MapContainer center={[22.5937, 78.9629]} zoom={4} style={{ height: '600px', width: '100%' }} className="rounded-lg z-0">
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
