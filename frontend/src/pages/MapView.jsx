@@ -33,14 +33,29 @@ export default function MapView() {
         {geoData ? (
           <MapContainer center={[22.5937, 78.9629]} zoom={4} style={{ height: '600px', width: '100%' }} className="rounded-lg z-0">
             <LayersControl position="topright">
-              <LayersControl.BaseLayer checked name="OpenStreetMap (Default)">
+              <LayersControl.BaseLayer name="OpenStreetMap (Standard)">
                 <TileLayer
                   attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
               </LayersControl.BaseLayer>
+
+              <LayersControl.BaseLayer checked name="Clean Base (CartoDB)">
+                <TileLayer
+                  attribution='&copy; <a href="https://carto.com/">CartoDB</a>'
+                  url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"
+                />
+              </LayersControl.BaseLayer>
               
-              <LayersControl.BaseLayer name="ISRO Bhuvan (Live WMS API)">
+              <LayersControl.BaseLayer name="High-Res Satellite (Esri)">
+                <TileLayer
+                  attribution='Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+                  url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                />
+              </LayersControl.BaseLayer>
+
+              {/* Bhuvan WMS (Kept as optional, but often blocks cloud/browser requests via CORS) */}
+              <LayersControl.BaseLayer name="ISRO Bhuvan WMS (Unstable)">
                 <WMSTileLayer
                   url="https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms"
                   layers="india3"
