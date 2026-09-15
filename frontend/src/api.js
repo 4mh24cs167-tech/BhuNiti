@@ -1,8 +1,12 @@
 import axios from 'axios';
 import { useStore } from './store';
 
+const isProduction = import.meta.env.MODE === 'production';
+
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api',
+  baseURL: isProduction 
+    ? 'https://bhuniti.onrender.com/api' 
+    : 'http://localhost:8000/api',
 });
 
 api.interceptors.request.use((config) => {
