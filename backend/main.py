@@ -1,0 +1,25 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from routers import auth, data, geodata, repository, workspaces, simulation, admin
+
+app = FastAPI(title="BhuNiti API", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(auth.router)
+app.include_router(data.router)
+app.include_router(geodata.router)
+app.include_router(repository.router)
+app.include_router(workspaces.router)
+app.include_router(simulation.router)
+app.include_router(admin.router)
+
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to BhuNiti API"}
