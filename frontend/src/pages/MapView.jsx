@@ -46,6 +46,17 @@ export default function MapView() {
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                 />
               </LayersControl.BaseLayer>
+
+              <LayersControl.BaseLayer name="ISRO Bhuvan (Live WMS API)">
+                <WMSTileLayer
+                  url="https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms"
+                  layers="india3"
+                  format="image/png"
+                  transparent={true}
+                  version="1.1.1"
+                  attribution='Live API Data &copy; ISRO Bhuvan'
+                />
+              </LayersControl.BaseLayer>
             </LayersControl>
 
             <GeoJSON 
