@@ -19,9 +19,9 @@ def run_simulation(
     input_data = db.query(models.IndicatorValue).filter(models.IndicatorValue.indicator_id == sim_req.input_indicator_id).all()
     target_data = db.query(models.IndicatorValue).filter(models.IndicatorValue.indicator_id == sim_req.target_indicator_id).all()
     
-    # Simple join in python based on district and year
-    input_dict = {(d.district_id, d.year): d.value for d in input_data if d.district_id}
-    target_dict = {(d.district_id, d.year): d.value for d in target_data if d.district_id}
+    # Simple join in python based on state and year
+    input_dict = {(d.state_id, d.year): d.value for d in input_data if d.state_id}
+    target_dict = {(d.state_id, d.year): d.value for d in target_data if d.state_id}
     
     X = []
     y = []
