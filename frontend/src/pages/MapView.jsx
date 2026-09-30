@@ -3,7 +3,7 @@ import { MapContainer, TileLayer, WMSTileLayer, GeoJSON, LayersControl, ZoomCont
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import api from '../api';
-import { Search, Map as MapIcon, Layers, Maximize, Crosshair, CheckCircle, AlertCircle, Clock, ChevronRight, MapPin, Eye, FileText, ChevronDown } from 'lucide-react';
+import { Search, Map as MapIcon, Layers, Maximize, Crosshair, CheckCircle, AlertCircle, Clock, ChevronRight, MapPin, Eye, FileText, ChevronDown, User } from 'lucide-react';
 
 // Custom component to handle map flying
 function MapController({ center, zoom }) {
