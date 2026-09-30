@@ -156,11 +156,11 @@ export default function Login() {
         <div className="bg-[rgba(255,255,255,0.88)] backdrop-blur-[20px] border border-white/60 rounded-[24px] p-10 shadow-[0_30px_60px_rgba(0,0,0,0.12)]">
           
           <div className="flex flex-col items-center mb-8">
-            <div className="flex items-center gap-2 mb-4">
-               <svg viewBox="0 0 24 24" fill="none" className="w-8 h-8 text-[#123F2C]" stroke="currentColor" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
-              </svg>
-              <h2 className="text-[22px] font-serif font-bold text-[#123F2C] tracking-wide">Bhūniti</h2>
+            <div className="flex flex-col items-center gap-3 mb-4">
+               <div className="w-16 h-16 rounded-xl overflow-hidden shadow-lg border border-[rgba(18,63,44,0.1)]">
+                 <img src="/bhuniti-logo.jpg" alt="Bhūniti Logo" className="w-full h-full object-cover" />
+               </div>
+              <h2 className="text-[24px] font-serif font-bold text-[#123F2C] tracking-wide">Bhūniti</h2>
             </div>
             <h3 className="text-[26px] font-serif font-bold text-[#123F2C] tracking-tight mb-1">Welcome Back</h3>
             <p className="text-[#5A7367] text-[13px] font-medium">Access your land records and services</p>
