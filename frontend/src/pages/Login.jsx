@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../store';
 import api from '../api';
-import { Shield, CheckCircle, UserCheck, Lock, Mail, Map, Navigation, Eye, EyeOff } from 'lucide-react';
+import { Shield, CheckCircle, UserCheck, Lock, Mail, Map, Navigation, Eye, EyeOff, Globe } from 'lucide-react';
 
 export default function Login() {
   const [email, setEmail] = useState('admin@bhuniti.gov.in');
