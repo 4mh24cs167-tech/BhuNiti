@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../store';
 import api from '../api';
+import { Shield, MapPin, Globe } from 'lucide-react';
 
 export default function Login() {
   const [email, setEmail] = useState('admin@bhuniti.gov.in');
@@ -32,87 +33,130 @@ export default function Login() {
       setAuth(userRes.data, token);
       navigate('/dashboard');
     } catch (err) {
-      setError('Authentication failed. Please check your credentials.');
+      setError('Invalid or expired credentials.');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f3f4f9] font-sans relative overflow-hidden">
-      {/* Decorative Material Shapes */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#d3e3fd] rounded-full mix-blend-multiply filter blur-[80px] opacity-70"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#c2e7ff] rounded-full mix-blend-multiply filter blur-[100px] opacity-70"></div>
+    <div className="min-h-screen flex w-full bg-bhuniti-deep font-sans overflow-hidden relative">
+      
+      {/* Background Layers: Topography, Grid, and Glows */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-bhuniti-deep via-bhuniti-primary to-bhuniti-deep opacity-90"></div>
+        {/* Subtle GIS grid pattern */}
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'linear-gradient(rgba(120,224,143,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(120,224,143,0.3) 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
+        {/* Glowing atmospheric orbs */}
+        <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[50%] bg-bhuniti-emerald rounded-full mix-blend-screen filter blur-[150px] opacity-30 animate-pulse" style={{ animationDuration: '8s' }}></div>
+        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[60%] bg-bhuniti-secondary rounded-full mix-blend-screen filter blur-[150px] opacity-40"></div>
+      </div>
 
-      <div className="w-full max-w-[420px] bg-white rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.05)] p-8 sm:p-10 relative z-10 mx-4 border border-[#e0e2ec]">
+      {/* Left Side - Cinematic Visuals */}
+      <div className="hidden lg:flex w-1/2 relative z-10 flex-col justify-center p-20 text-white animate-fade-in-up">
         
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-16 h-16 bg-[#0b57d0] text-white rounded-2xl flex items-center justify-center mb-5 shadow-sm transform transition-transform hover:scale-105">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6.75h1.5m-1.5 3h1.5m-1.5 3h1.5" />
-            </svg>
-          </div>
-          <h2 className="text-[28px] font-semibold text-[#1a1b21] tracking-tight">BhuNiti</h2>
-          <p className="text-[#44474e] text-sm mt-1 font-medium">National Digital Platform</p>
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-bhuniti-accent/20 backdrop-blur-md text-xs font-semibold tracking-widest uppercase mb-8 shadow-[0_0_15px_rgba(120,224,143,0.1)]">
+          <Globe size={14} className="text-bhuniti-accent" />
+          <span className="text-bhuniti-mint">Government of India</span>
         </div>
+        
+        <h1 className="text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 font-serif leading-[1.1]">
+          Evidence for Better <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-bhuniti-accent to-bhuniti-bright filter drop-shadow-[0_0_10px_rgba(120,224,143,0.3)]">
+            Land Governance.
+          </span>
+        </h1>
+        
+        <p className="text-lg text-bhuniti-mint/80 font-light leading-relaxed mb-10 max-w-lg border-l-2 border-bhuniti-emerald pl-5">
+          National Digital Platform for Research, Policy Innovation, and Geospatial Intelligence.
+        </p>
 
-        <form onSubmit={handleLogin} className="space-y-5">
-          {error && (
-            <div className="bg-[#ba1a1a]/10 text-[#ba1a1a] px-4 py-3 rounded-2xl text-sm font-medium text-center">
-              {error}
+        <div className="flex flex-col gap-4 mt-8">
+          <div className="flex items-center gap-4 text-sm font-medium text-bhuniti-mint/90 p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/5 w-max hover:bg-white/10 transition-colors cursor-default">
+            <div className="w-10 h-10 rounded-full bg-bhuniti-emerald/20 flex items-center justify-center border border-bhuniti-emerald/30">
+              <MapPin size={18} className="text-bhuniti-accent" />
             </div>
-          )}
-          
-          <div className="space-y-4">
-            <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <svg className="h-5 w-5 text-[#44474e] group-focus-within:text-[#0b57d0] transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-              </div>
-              <input
-                type="email"
-                required
-                className="block w-full pl-11 pr-4 py-4 bg-[#f3f4f9] border-none text-[#1a1b21] rounded-2xl focus:ring-2 focus:ring-[#0b57d0] focus:bg-white transition-all placeholder-[#74777f] text-[15px]"
-                placeholder="Official Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-
-            <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <svg className="h-5 w-5 text-[#44474e] group-focus-within:text-[#0b57d0] transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              </div>
-              <input
-                type="password"
-                required
-                className="block w-full pl-11 pr-4 py-4 bg-[#f3f4f9] border-none text-[#1a1b21] rounded-2xl focus:ring-2 focus:ring-[#0b57d0] focus:bg-white transition-all placeholder-[#74777f] text-[15px]"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+            <div>
+              <p className="text-white font-semibold">Geospatial Intelligence</p>
+              <p className="text-xs text-bhuniti-muted">Real-time parcel tracking</p>
             </div>
           </div>
+          <div className="flex items-center gap-4 text-sm font-medium text-bhuniti-mint/90 p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/5 w-max hover:bg-white/10 transition-colors cursor-default">
+            <div className="w-10 h-10 rounded-full bg-bhuniti-secondary/40 flex items-center justify-center border border-bhuniti-secondary/50">
+              <Shield size={18} className="text-bhuniti-accent" />
+            </div>
+            <div>
+              <p className="text-white font-semibold">Evidence-Backed Policy</p>
+              <p className="text-xs text-bhuniti-muted">AI-powered research repository</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full mt-6 py-4 px-4 bg-[#0b57d0] hover:bg-[#0842a0] text-white rounded-full font-medium text-[15px] transition-all shadow-[0_1px_3px_rgba(0,0,0,0.1)] active:scale-[0.98] disabled:opacity-70 flex justify-center items-center"
-          >
-            {isLoading ? (
-              <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-            ) : (
-              'Sign In'
+      {/* Right Side - Login Form (Glassmorphism) */}
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 relative z-10">
+        
+        <div className="w-full max-w-md bg-bhuniti-glassDark backdrop-blur-xl border border-bhuniti-border rounded-3xl p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform transition-all duration-500 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+          
+          <div className="flex flex-col items-center mb-10">
+            <div className="w-16 h-16 bg-gradient-to-br from-bhuniti-secondary to-bhuniti-primary border border-bhuniti-emerald/30 rounded-2xl flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(31,138,91,0.3)]">
+              <Shield size={32} className="text-bhuniti-accent" />
+            </div>
+            <h2 className="text-3xl font-serif font-bold text-white tracking-tight">BhuNiti</h2>
+            <p className="text-bhuniti-muted text-sm mt-2 font-medium">Authorized Personnel Only</p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-6">
+            {error && (
+              <div className="bg-red-900/30 border border-red-500/50 text-red-200 px-4 py-3 rounded-xl text-sm font-medium text-center backdrop-blur-sm animate-fade-in-up">
+                {error}
+              </div>
             )}
-          </button>
-        </form>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-bhuniti-muted uppercase tracking-wider mb-2 ml-1">Official Email</label>
+                <input
+                  type="email"
+                  required
+                  className="block w-full px-5 py-4 bg-black/20 border border-white/10 text-white rounded-xl focus:ring-2 focus:ring-bhuniti-accent/50 focus:border-bhuniti-accent/50 focus:bg-black/40 transition-all placeholder-white/20 text-sm shadow-inner"
+                  placeholder="Enter your government email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
 
-        <div className="mt-8 text-center">
-          <p className="text-[12px] text-[#74777f] font-medium">
-            Authorized Personnel Only
+              <div>
+                <label className="block text-xs font-bold text-bhuniti-muted uppercase tracking-wider mb-2 ml-1">Secure Password</label>
+                <input
+                  type="password"
+                  required
+                  className="block w-full px-5 py-4 bg-black/20 border border-white/10 text-white rounded-xl focus:ring-2 focus:ring-bhuniti-accent/50 focus:border-bhuniti-accent/50 focus:bg-black/40 transition-all placeholder-white/20 text-sm shadow-inner"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full mt-8 py-4 px-4 bg-gradient-to-r from-bhuniti-emerald to-bhuniti-secondary hover:from-bhuniti-accent hover:to-bhuniti-emerald hover:text-bhuniti-deep text-white rounded-xl font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(31,138,91,0.4)] hover:shadow-[0_0_30px_rgba(120,224,143,0.6)] active:scale-[0.98] disabled:opacity-70 flex justify-center items-center border border-white/10"
+            >
+              {isLoading ? (
+                <span className="flex items-center gap-2">
+                  <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                  Authenticating...
+                </span>
+              ) : (
+                'Secure Login'
+              )}
+            </button>
+          </form>
+          
+          <p className="text-center text-[10px] text-white/30 font-medium mt-8 uppercase tracking-widest">
+            Protected by National Data Security Protocols
           </p>
         </div>
       </div>
