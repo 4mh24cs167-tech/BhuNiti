@@ -63,28 +63,10 @@ export default function Login() {
       {/* 2. FLOATING NAVIGATION BAR */}
       <nav className={`absolute top-6 left-[6%] right-[6%] z-40 flex items-center justify-between transition-all duration-1000 delay-300 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 flex items-center justify-center">
-            <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 text-white" stroke="currentColor" strokeWidth="1.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
-            </svg>
+          <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/30 overflow-hidden flex items-center justify-center shadow-lg">
+             <img src="/bhuniti-logo.jpg" alt="Bhūniti Logo" className="w-full h-full object-cover" />
           </div>
-          <span className="text-2xl font-serif text-white tracking-wide">Bhūniti</span>
-        </div>
-        
-        <div className="hidden md:flex items-center gap-8 text-sm text-white/90 font-medium">
-          <a href="#" className="hover:text-white hover:underline underline-offset-4 transition-all">Home</a>
-          <a href="#" className="hover:text-white hover:underline underline-offset-4 transition-all">Services</a>
-          <a href="#" className="hover:text-white hover:underline underline-offset-4 transition-all">Records</a>
-          <a href="#" className="hover:text-white hover:underline underline-offset-4 transition-all">About</a>
-          <a href="#" className="hover:text-white hover:underline underline-offset-4 transition-all">Contact</a>
-        </div>
-        
-        <div className="hidden sm:flex items-center gap-4">
-          <button className="text-white hover:bg-white/10 p-2 rounded-full transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-            </svg>
-          </button>
+          <span className="text-[26px] font-serif font-bold text-white tracking-wide">Bhūniti</span>
         </div>
       </nav>
 
