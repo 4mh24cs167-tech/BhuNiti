@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../store';
 import api from '../api';
-import { Shield, MapPin, Globe } from 'lucide-react';
+import { Shield, MapPin, Globe, Eye, EyeOff } from 'lucide-react';
 
 export default function Login() {
   const [email, setEmail] = useState('admin@bhuniti.gov.in');
   const [password, setPassword] = useState('admin123');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { setAuth } = useStore();
@@ -128,14 +129,23 @@ export default function Login() {
 
               <div>
                 <label className="block text-xs font-bold text-bhuniti-muted uppercase tracking-wider mb-2 ml-1">Secure Password</label>
-                <input
-                  type="password"
-                  required
-                  className="block w-full px-5 py-4 bg-black/20 border border-white/10 text-white rounded-xl focus:ring-2 focus:ring-bhuniti-accent/50 focus:border-bhuniti-accent/50 focus:bg-black/40 transition-all placeholder-white/20 text-sm shadow-inner"
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    required
+                    className="block w-full pl-5 pr-12 py-4 bg-black/20 border border-white/10 text-white rounded-xl focus:ring-2 focus:ring-bhuniti-accent/50 focus:border-bhuniti-accent/50 focus:bg-black/40 transition-all placeholder-white/20 text-sm shadow-inner"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-bhuniti-muted hover:text-white transition-colors focus:outline-none"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
               </div>
             </div>
 
