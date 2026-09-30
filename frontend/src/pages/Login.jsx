@@ -32,106 +32,88 @@ export default function Login() {
       setAuth(userRes.data, token);
       navigate('/dashboard');
     } catch (err) {
-      setError('Invalid or expired credentials.');
+      setError('Authentication failed. Please check your credentials.');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex w-full bg-white font-sans">
-      {/* Left Side - Visual/Branding */}
-      <div className="hidden lg:flex w-1/2 relative bg-navy overflow-hidden items-center justify-center">
-        {/* Background Decorative Pattern */}
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
-        <div className="absolute inset-0 bg-gradient-to-tr from-navy via-navy to-[#1e3a5f] opacity-90"></div>
+    <div className="min-h-screen flex items-center justify-center bg-[#f3f4f9] font-sans relative overflow-hidden">
+      {/* Decorative Material Shapes */}
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#d3e3fd] rounded-full mix-blend-multiply filter blur-[80px] opacity-70"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#c2e7ff] rounded-full mix-blend-multiply filter blur-[100px] opacity-70"></div>
+
+      <div className="w-full max-w-[420px] bg-white rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.05)] p-8 sm:p-10 relative z-10 mx-4 border border-[#e0e2ec]">
         
-        {/* Floating geometric shapes for modern tech feel */}
-        <div className="absolute top-20 left-20 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-20 right-20 w-64 h-64 bg-blue-400/10 rounded-full blur-3xl"></div>
-        
-        <div className="relative z-10 p-16 text-white max-w-2xl">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sm font-medium tracking-wide mb-6">
-            Government of India
+        <div className="flex flex-col items-center mb-8">
+          <div className="w-16 h-16 bg-[#0b57d0] text-white rounded-2xl flex items-center justify-center mb-5 shadow-sm transform transition-transform hover:scale-105">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6.75h1.5m-1.5 3h1.5m-1.5 3h1.5" />
+            </svg>
           </div>
-          <h1 className="text-5xl font-extrabold tracking-tight mb-6 font-serif leading-tight">
-            Evidence-Based <br/><span className="text-blue-300">Land Governance.</span>
-          </h1>
-          <p className="text-lg text-blue-100 font-light leading-relaxed mb-8 border-l-4 border-blue-400 pl-4">
-            A comprehensive National Digital Platform for Research, Policy Innovation, and Collaborative Administration.
-          </p>
-          
-          <div className="flex items-center space-x-4 text-sm font-medium text-blue-200">
-            <div className="flex items-center"><span className="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></span>Secure Portal</div>
-            <div className="flex items-center"><span className="w-2 h-2 rounded-full bg-blue-400 mr-2"></span>AI-Powered Insights</div>
-          </div>
+          <h2 className="text-[28px] font-semibold text-[#1a1b21] tracking-tight">BhuNiti</h2>
+          <p className="text-[#44474e] text-sm mt-1 font-medium">National Digital Platform</p>
         </div>
-      </div>
 
-      {/* Right Side - Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-12 lg:p-24 bg-gray-50/50 relative">
-        <div className="w-full max-w-md space-y-10">
+        <form onSubmit={handleLogin} className="space-y-5">
+          {error && (
+            <div className="bg-[#ba1a1a]/10 text-[#ba1a1a] px-4 py-3 rounded-2xl text-sm font-medium text-center">
+              {error}
+            </div>
+          )}
           
-          <div className="text-center lg:text-left">
-            <h2 className="text-3xl font-bold text-gray-900 tracking-tight font-serif mb-2">Welcome to BhuNiti</h2>
-            <p className="text-gray-500 text-sm">Please sign in with your official credentials.</p>
+          <div className="space-y-4">
+            <div className="relative group">
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <svg className="h-5 w-5 text-[#44474e] group-focus-within:text-[#0b57d0] transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+              <input
+                type="email"
+                required
+                className="block w-full pl-11 pr-4 py-4 bg-[#f3f4f9] border-none text-[#1a1b21] rounded-2xl focus:ring-2 focus:ring-[#0b57d0] focus:bg-white transition-all placeholder-[#74777f] text-[15px]"
+                placeholder="Official Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+
+            <div className="relative group">
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <svg className="h-5 w-5 text-[#44474e] group-focus-within:text-[#0b57d0] transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <input
+                type="password"
+                required
+                className="block w-full pl-11 pr-4 py-4 bg-[#f3f4f9] border-none text-[#1a1b21] rounded-2xl focus:ring-2 focus:ring-[#0b57d0] focus:bg-white transition-all placeholder-[#74777f] text-[15px]"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
           </div>
 
-          <form className="space-y-6" onSubmit={handleLogin}>
-            {error && (
-              <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-md animate-fade-in">
-                <p className="text-sm text-red-700 font-medium">{error}</p>
-              </div>
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="w-full mt-6 py-4 px-4 bg-[#0b57d0] hover:bg-[#0842a0] text-white rounded-full font-medium text-[15px] transition-all shadow-[0_1px_3px_rgba(0,0,0,0.1)] active:scale-[0.98] disabled:opacity-70 flex justify-center items-center"
+          >
+            {isLoading ? (
+              <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+            ) : (
+              'Sign In'
             )}
-            
-            <div className="space-y-5">
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Official Email</label>
-                <div className="relative">
-                  <input
-                    type="email"
-                    required
-                    className="appearance-none block w-full px-4 py-3.5 bg-white border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-navy focus:border-transparent transition-all shadow-sm placeholder-gray-400"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-              </div>
+          </button>
+        </form>
 
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Password</label>
-                <div className="relative">
-                  <input
-                    type="password"
-                    required
-                    className="appearance-none block w-full px-4 py-3.5 bg-white border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-navy focus:border-transparent transition-all shadow-sm placeholder-gray-400"
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full flex justify-center items-center py-3.5 px-4 border border-transparent rounded-xl shadow-md text-sm font-bold text-white bg-navy hover:bg-[#1a2d4c] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy transition-all disabled:opacity-70 disabled:cursor-not-allowed"
-              >
-                {isLoading ? (
-                  <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                ) : (
-                  'Secure Login'
-                )}
-              </button>
-            </div>
-            
-            <p className="text-center text-xs text-gray-400 font-medium mt-8">
-              &copy; {new Date().getFullYear()} Ministry of Rural Development. All rights reserved.
-            </p>
-          </form>
+        <div className="mt-8 text-center">
+          <p className="text-[12px] text-[#74777f] font-medium">
+            Authorized Personnel Only
+          </p>
         </div>
       </div>
     </div>
